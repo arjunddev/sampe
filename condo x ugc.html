@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONDO GAMES 💛 (Smallest Images)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@1,400..700&display=swap" rel="stylesheet">
+        
+
+    <style>
+
+        /* --- CUTE AMBER/YELLOW AESTHETIC VARIABLES --- */
+        :root {
+            --primary-yellow: #f59e0b; /* Amber-500 for primary accents (Warm Yellow/Orange) */
+            --soft-yellow: #fde68a; /* Amber-200 for soft highlights */
+            --light-bg: #fffdf0; /* Amber-50 (Very light cream/yellow) */
+            --dark-text: #1f2937; /* Gray-900 for contrast (unchanged) */
+            --light-shadow: rgba(255, 255, 255, 0.7); 
+            --dark-shadow: rgba(253, 186, 116, 0.4); /* Amber-300 / 0.4 */
+        }
+
+        
+        /* --- CORE STYLING: SOFT GRADIENT BACKGROUND --- */
+        .petal-bg {
+            font-family: 'Inter', sans-serif;
+            /* Soft yellow gradient with a hint of cream */
+            background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 100%); 
+            min-height: 100vh;
+            padding: 0; 
+            overflow-x: hidden; 
+            position: relative;
+            perspective: 1000px; 
+        }
+
+        /* --- 3D/NEUMORPHIC STYLING --- */
+        .soft-shadow {
+            /* FIXED: Used CSS variable for shadow */
+            box-shadow: 0 10px 30px var(--dark-shadow); 
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .concave-inset-shadow {
+            box-shadow: inset 4px 4px 8px var(--dark-shadow), inset -4px -4px 8px var(--light-shadow);
+        }
+
+        .raised-shadow {
+            box-shadow: 0 12px 25px var(--dark-shadow), 0 0 5px var(--light-shadow);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .cute-button-3d-hover {
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1.2), box-shadow 0.2s ease-in-out;
+            transform-origin: center center;
+        }
+
+        .cute-button-3d-hover:hover {
+            transform: translateY(-2px) rotateX(1deg) rotateY(1deg) scale(1.01);
+            /* FIXED: Used CSS variable for shadow */
+            box-shadow: 0 15px 35px var(--dark-shadow); 
+        }
+
+        .cute-button-3d-active {
+            transform: translateY(1px) scale(0.99) !important; 
+            /* FIXED: Used CSS variable for shadow */
+            box-shadow: 0 5px 15px var(--dark-shadow) !important; 
+            transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+        }
+
+        /* --- ANIMATIONS: PETAL CASCADE --- */
+        @keyframes petal-cascade {
+            0% { opacity: 0; transform: translateY(-10px) rotateX(-90deg); }
+            50% { opacity: 0.5; transform: translateY(5px) rotateX(-20deg); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0deg); }
+        }
+
+        .petal-cascade-item {
+            opacity: 0; 
+            transform: translateY(-10px) rotateX(-90deg); 
+            transform-origin: top center;
+            transition: none; 
+        }
+
+        .petal-cascade-active {
+            animation: petal-cascade 0.8s cubic-bezier(0.25, 1, 0.5, 1.2) forwards;
+            animation-delay: var(--delay, 0s); 
+        }
+
+        /* --- Floating Petal Background Animation --- */
+        @keyframes float-petal {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8); opacity: 0.8; }
+            50% { transform: translate3d(var(--x-dist), var(--y-dist), 50px) rotate(var(--r-angle)) scale(1); opacity: 0.5; }
+            100% { transform: translate3d(var(--x-dist-end), 100vh, 0) rotate(360deg) scale(0.8); opacity: 0; }
+        }
+
+        .floating-petal {
+            position: fixed; 
+            top: -10%; 
+            pointer-events: none;
+            width: var(--size); 
+            height: var(--size);
+            background: var(--color); 
+            border-radius: 50%;
+            /* FIXED: Used CSS variable for shadow */
+            box-shadow: 0 0 15px var(--dark-shadow);
+            z-index: 0; 
+            will-change: transform, opacity;
+            animation: float-petal var(--duration) linear infinite;
+            animation-delay: var(--delay, 0s); 
+        }
+
+        /* --- STYLING FOR VIDEO INTEGRATION --- */
+        .video-container {
+            overflow: hidden; 
+        }
+
+        .video-element {
+            /* Ensure video doesn't grow beyond container */
+            width: 100%; 
+            height: auto;
+            display: block;
+            object-fit: cover; 
+            /* Fixed Aspect Ratio for cute look */
+            aspect-ratio: 16 / 9; 
+        }
+    </style>
+    
+</head>
+<body class="petal-bg">
+
+    <div id="petal-container"></div>
+    
+    <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 p-4 lg:px-8 
+                backdrop-blur-md bg-white/70 shadow-lg soft-shadow 
+                border-b border-amber-100">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            
+            <a href="#" data-page="home" id="logo-link" 
+                class="nav-link-item flex items-center space-x-2 cute-button-3d-hover transition-transform p-1 rounded-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-amber-500 fill-amber-200/50">
+                    <path d="M17 19H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3Z"/>
+                    <path d="M9 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                    <path d="M15 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                </svg>
+                <h1 class="text-2xl font-serif italic font-bold text-slate-800 hidden sm:block" style="font-family: 'Playfair Display', serif;">
+                    Condo <span class="text-amber-500">Games</span>
+                </h1>
+            </a>
+            
+            <div id="nav-links" class="flex space-x-2 lg:space-x-4 text-sm sm:text-base font-medium items-center">
+                
+                <a href="#" data-page="home" id="nav-home"
+                    class="nav-tab py-2 px-3 rounded-lg font-bold transition-colors text-slate-700 hover:bg-amber-100">
+                    Condo
+                </a>
+                
+                <a href="#" data-page="ugc" id="nav-ugc"
+                    class="nav-tab py-2 px-3 rounded-lg font-bold transition-colors text-slate-700 hover:bg-amber-100">
+                    UGC Games
+                </a>
+
+                <a href="" target="_blank" rel="noopener noreferrer" 
+                    class="cute-button-3d-hover py-2 px-3 sm:px-4 rounded-full text-white bg-indigo-500 hover:bg-indigo-600 transition-colors shadow-lg shadow-indigo-300/50 font-bold flex items-center space-x-1 sm:space-x-2 whitespace-nowrap"
+                    title="Join our Discord Community!">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 sm:w-5 h-5">
+                        <path d="M11.99 22.99c-3.15 0-5.7-2.55-5.7-5.7v-.5c0-.28.22-.5.5-.5h.5c.28 0 .5.22.5.5v.5c0 2.59 2.11 4.7 4.7 4.7s4.7-2.11 4.7-4.7V7c0-2.59-2.11-4.7-4.7-4.7s-4.7 2.11-4.7 4.7v.5c0 .28-.22.5-.5.5h-.5c-.28 0-.5-.22-.5-.5v-.5c0-3.15 2.55-5.7 5.7-5.7s5.7 2.55 5.7 5.7v10.29c0 3.15-2.55 5.7-5.7 5.7z"/>
+                        <path d="M10.99 15.79h2c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1h-2c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Discord Invite</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="app-wrapper" class="pt-[6rem] lg:pt-24 flex justify-center w-full min-h-screen"> 
+        <div id="app-content" class="w-full max-w-7xl relative z-10 p-4 sm:p-6 lg:p-8">
+            </div>
+    </div>
+
+    <script>
+        // --- DATA (Combined from blue.html and UGC content) ---
+
+        // UPDATED: Reduced image size in placeholder (250x140)
+        const IMAGE_SIZE = "250x140"; 
+        const IMAGE_URLS = {
+            1: "http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/character.webp",
+            2: "http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/npcfriends.webp",
+            3: "http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/noFilter-3.webp",
+            4: "http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/meetaneko.webp",
+            5: "http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/nekostacy.webp",
+            6: "http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/talkwithneko.webp",
+        };
+        
+        // UPDATED: Genre and Feature translated to English
+        const GAME_DATA = [
+            { id: 1, title: "Character Talk", genre: "Roleplay / Casual", link: "", icon: '‎ ꫂ᭪ ', feature: "Engaging AI Chat", imageKey: 1 },
+            { id: 2, title: "NPC Friends", genre: "Simulation / Social", link: "", icon: '໒꒱ ', feature: "Find a new friend", imageKey: 2 },
+            { id: 3, title: "Neko Infection", genre: "Action / Survival", link: "", icon: '₊‧꒰ა', feature: "Test your running speed!", imageKey: 3 },
+            { id: 4, title: "Meet a neko!", genre: "Social Hangout", link: "", icon: ' 𐙚', feature: "Get a new Neko Avatar", imageKey: 4 },
+            { id: 5, title: "Meet Your Neko Stacy", genre: "Roleplay / Dating Sim", link: "", icon: ' ✩‧₊˚', feature: "Date Neko Stacy", imageKey: 5 },
+            { id: 6, title: "[ ⭐AI ] Talk With Neko 🤗", genre: "AI Chat / Social", link: "", icon: '₊˚', feature: "Chat with a Neko AI", imageKey: 6 },
+        ];
+        
+        // UPDATED: Reduced image size in placeholder (250x140)
+const UGC_IMAGE_URLS = {
+            1: `http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/korblox.webp`,
+            2: `http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/headless.webp`,
+            3: `http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/steal.webp`,
+            4: `http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/vault.webp`,
+        };
+        
+        // UPDATED: Genre and Feature translated to English
+        const UGC_GAME_DATA = [
+            { id: 101, title: "🎁 Free Korblox [❗REAL❗]", genre: "Adventure / Obby", link: "", icon: '‎ ꫂ᭪ ', feature: "Collect free UGC!", imageKey: 1 },
+            { id: 102, title: "Free headless", genre: "Catalog / Customization", link: "", icon: '໒꒱ ', feature: "Get a Headless item", imageKey: 2 },
+            { id: 103, title: "UGC Steal Points", genre: "Competitive / PvP", link: "", icon: '₊‧꒰ა', feature: "Steal other players' points", imageKey: 3 },
+            { id: 104, title: "FREE VALK [UGC]", genre: "Catalog / Adventure", link: "", icon: ' 𐙚', feature: "Find the Free Valkyrie", imageKey: 4 },
+        ];
+        
+        // --- STATE AND ELEMENTS ---
+        let currentPage = 'home'; // Default page
+        let activeGameId = GAME_DATA[0].id; // For Home page selector
+        let activeUGCGameId = UGC_GAME_DATA[0].id; // For UGC page selector
+
+        const appContent = document.getElementById('app-content');
+
+        // --- UTILITY SVGS ---
+        // FIXED: Replaced fill-rose-300 with fill-amber-300
+        const getCloudSvg = (colorClass) => `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mr-2 ${colorClass} fill-amber-300/50">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        `;
+
+        // FIXED: Replaced fill-rose-500 with fill-amber-500
+        const getDropletSvg = (colorClass) => `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 fill-amber-500 stroke-none ${colorClass}">
+                <path d="M12 2a6 6 0 0 0-6 6c0 4.47 5.78 9.53 6 9.77.22-.24 6-5.3 6-9.77a6 6 0 0 0-6-6Z"/>
+                <path d="M12 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+            </svg>
+        `;
+
+        const getSparkleSvg = (colorClass) => `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3 ${colorClass}">
+                <path d="M12 2v2"/>
+                <path d="M6.3 6.3 4.9 4.9"/>
+                <path d="M20 12h2"/>
+                <path d="M17.7 17.7l1.4 1.4"/>
+                <path d="M14 12a2 2 0 0 1-2 2h-1a2 2 0 1 0-2-2v-1a2 2 0 1 0 2-2h1a2 2 0 1 1 2 2z"/>
+            </svg>
+        `;
+
+        const getChevronSvg = (isActive, colorClass) => `
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 transition-transform duration-300 ${isActive ? colorClass : 'text-slate-500'}">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+        `;
+
+
+        // --- PAGE RENDERERS ---
+
+        // RENDER HOME PAGE CONTENT
+        const renderHomePageContent = () => {
+            const activeGame = GAME_DATA.find(g => g.id === activeGameId);
+            
+            const renderGameSelectorTile = (game) => {
+                const isActive = game.id === activeGameId;
+                // FIXED: Replaced rose with amber
+                return `
+                    <div
+                        data-game-id="${game.id}"
+                        class="
+                            p-px rounded-2xl cursor-pointer transition-all duration-300 transform-gpu cute-button-3d-hover petal-cascade-item
+                            ${isActive 
+                                ? 'border-amber-500 bg-white raised-shadow transform scale-[1.01]'
+                                : 'border-amber-200 hover:border-amber-300 hover:bg-white/90 soft-shadow'
+                            }
+                        "
+                        style="--delay: ${200 + game.id * 100}ms;"
+                    >
+                        <div class="p-4 flex items-center space-x-4 h-full rounded-xl backdrop-blur-sm bg-amber-50 transition-colors duration-300">
+                            <div class="p-3 rounded-xl transition-colors duration-300 text-2xl 
+                                ${isActive ? 'bg-amber-500 text-white shadow-lg shadow-amber-300/60' : 'bg-amber-100 text-amber-500'}"
+                            >
+                                ${game.icon}
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl font-semibold transition-colors duration-300 ${isActive ? 'text-amber-500' : 'text-slate-800'}">
+                                    ${game.title}
+                                </h2>
+                                <p class="text-sm text-slate-500 font-light italic">${game.genre}</p> 
+                            </div>
+                            ${getChevronSvg(isActive, 'text-amber-500')}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderGameDetailPanel = (game) => {
+                const imageUrl = IMAGE_URLS[game.imageKey];
+                // FIXED: Replaced rose with amber
+                return `
+                    <div id="detail-panel-content" class="overflow-hidden">
+                        
+                        <div class="petal-cascade-item raised-shadow rounded-xl mb-6 mx-auto max-w-xs" style="--delay: 0ms;">
+                            <img 
+                                src="${imageUrl}" 
+                                alt="${game.title} Preview" 
+                                class="w-full h-auto object-cover rounded-xl aspect-[16/9]"
+                                onerror="this.onerror=null;this.src='https://placehold.co/250x140/fffbeb/f59e0b?text=Image+Error';"
+                            />
+                        </div>
+                        
+                        <div class="petal-cascade-item text-center lg:text-left" style="--delay: 150ms;">
+                            <h2 class="text-5xl font-serif italic font-bold text-slate-800" style="font-family: 'Playfair Display', serif;">
+                                ${game.title}
+                            </h2>
+                            <p class="text-xl text-amber-500 mt-2 font-medium uppercase">${game.genre}</p>
+                        </div>
+
+                        <hr class="border-amber-200 my-8" />
+                        
+                        <div class="petal-cascade-item" style="--delay: 300ms;">
+                            <div class="p-5 rounded-2xl mb-8 border border-amber-200 bg-white soft-shadow">
+                                <div class="flex items-center text-sm font-semibold uppercase text-amber-500 mb-1">
+                                    ${getDropletSvg('text-amber-500')}
+                                    <span class="mr-2">Feature:</span> 
+                                </div>
+                                <p class="text-2xl font-light text-slate-700">${game.feature}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="petal-cascade-item" style="--delay: 450ms;">
+                            <a 
+                                href="${game.link}" 
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full block text-center py-4 font-bold text-xl uppercase rounded-full 
+                                    text-white bg-amber-500 transition-all duration-300 cute-button-3d-hover
+                                    shadow-xl shadow-amber-300/60"
+                            >
+                                <div class="flex items-center justify-center">
+                                    ${getSparkleSvg('text-white')}
+                                    Launch Game 💛
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            };
+
+// FIXED: Replaced rose with amber
+             return `
+                <header class="mb-8 text-center pt-4">
+                    <div id="video-header" 
+                        class="mb-4 w-full rounded-2xl raised-shadow video-container mx-auto max-w-xs" 
+                    >
+                        <video class="video-element rounded-xl"
+                            autoplay loop muted playsinline
+                            poster="http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/Gemini_Generated_Image_js9q1djs9q1djs9q.png"
+                            onerror="this.poster='https://placehold.co/800x450/fffbeb/f59e0b?text=Video+Loading+Error';">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+
+                    <div class="inline-flex items-center space-x-3 p-3 rounded-full border border-amber-300 bg-white shadow-xl soft-shadow cute-button-3d-hover petal-cascade-item" style="--delay: 150ms;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-amber-500 fill-amber-200/50">
+                            <path d="M17 19H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3Z"/>
+                            <path d="M9 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                            <path d="M15 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                        </svg>
+                        <h1 class="text-4xl font-serif italic font-bold text-slate-800" style="font-family: 'Playfair Display', serif;">
+                            Condo <span class="text-amber-500">Games</span>
+                        </h1>
+                    </div>
+                    <p class="text-lg text-slate-600 font-light mt-2 petal-cascade-item" style="--delay: 250ms;">
+                        The Official Gaming Portal
+                    </p>
+                </header>
+
+                <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 p-6 lg:p-12 rounded-3xl backdrop-blur-md bg-white/70 border border-amber-200 shadow-2xl concave-inset-shadow">
+                    <nav class="w-full lg:w-1/3 space-y-4">
+                        <h2 class="text-2xl font-semibold mb-4 flex items-center text-slate-700">
+                            ${getCloudSvg('text-amber-500')}
+                            Select Your Games:
+                        </h2>
+                        <div id="navigation-tiles-home" class="space-y-4">
+                            ${GAME_DATA.map(renderGameSelectorTile).join('')}
+                        </div>
+                    </nav>
+
+                    <div class="w-full lg:w-2/3">
+                        ${renderGameDetailPanel(activeGame)}
+                    </div>
+                </div>
+            `;
+        };
+        
+        // RENDER UGC PAGE CONTENT
+        const renderUGCPageContent = () => {
+            const activeGame = UGC_GAME_DATA.find(g => g.id === activeUGCGameId);
+            
+            // FIXED: Replaced rose with amber
+            const renderGameSelectorTile = (game) => {
+                const isActive = game.id === activeUGCGameId;
+                return `
+                    <div
+                        data-ugc-game-id="${game.id}"
+                        class="
+                            p-px rounded-2xl cursor-pointer transition-all duration-300 transform-gpu cute-button-3d-hover petal-cascade-item
+                            ${isActive 
+                                ? 'border-amber-500 bg-white raised-shadow transform scale-[1.01]'
+                                : 'border-amber-200 hover:border-amber-300 hover:bg-white/90 soft-shadow'
+                            }
+                        "
+                        style="--delay: ${200 + (game.id - 100) * 100}ms;"
+                    >
+                        <div class="p-4 flex items-center space-x-4 h-full rounded-xl backdrop-blur-sm bg-amber-50 transition-colors duration-300">
+                            <div class="p-3 rounded-xl transition-colors duration-300 text-2xl 
+                                ${isActive ? 'bg-amber-500 text-white shadow-lg shadow-amber-300/60' : 'bg-amber-100 text-amber-500'}"
+                            >
+                                ${game.icon}
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl font-semibold transition-colors duration-300 ${isActive ? 'text-amber-500' : 'text-slate-800'}">
+                                    ${game.title}
+                                </h2>
+                                <p class="text-sm text-slate-500 font-light italic">${game.genre || "N/A"}</p>
+                            </div>
+                            ${getChevronSvg(isActive, 'text-amber-500')}
+                        </div>
+                    </div>
+                `;
+            };
+
+            // FIXED: Replaced rose with amber
+            const renderGameDetailPanel = (game) => {
+                const imageUrl = UGC_IMAGE_URLS[game.imageKey];
+                const feature = game.feature; 
+
+                return `
+                    <div id="detail-panel-content-ugc" class="overflow-hidden">
+                        
+                        <div class="petal-cascade-item raised-shadow rounded-xl mb-6 mx-auto max-w-xs" style="--delay: 0ms;">
+                            <img 
+                                src="${imageUrl}" 
+                                alt="${game.title} Preview" 
+                                class="w-full h-auto object-cover rounded-xl aspect-[16/9]"
+                                onerror="this.onerror=null;this.src='https://placehold.co/250x140/fffbeb/f59e0b?text=UGC+Placeholder';"
+                            />
+                        </div>
+                        
+                        <div class="petal-cascade-item text-center lg:text-left" style="--delay: 150ms;">
+                            <h2 class="text-5xl font-serif italic font-bold text-slate-800" style="font-family: 'Playfair Display', serif;">
+                                ${game.title}
+                            </h2>
+                            <p class="text-xl text-amber-500 mt-2 font-medium uppercase">${game.genre || "CASUAL GAME"}</p>
+                        </div>
+
+                        <hr class="border-amber-200 my-8" />
+                        
+                        <div class="petal-cascade-item" style="--delay: 300ms;">
+                            <div class="p-5 rounded-2xl mb-8 border border-amber-200 bg-white soft-shadow">
+                                <div class="flex items-center text-sm font-semibold uppercase text-amber-500 mb-1">
+                                    ${getDropletSvg('text-amber-500')}
+                                    <span class="mr-2">Feature:</span>
+                                </div>
+                                <p class="text-2xl font-light text-slate-700">${feature}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="petal-cascade-item" style="--delay: 450ms;">
+                            <a 
+                                href="${game.link}" 
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full block text-center py-4 font-bold text-xl uppercase rounded-full 
+                                    text-white bg-amber-500 transition-all duration-300 cute-button-3d-hover
+                                    shadow-xl shadow-amber-300/60"
+                            >
+                                <div class="flex items-center justify-center">
+                                    ${getSparkleSvg('text-white')}
+                                    Play Now! ✨
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            };
+
+            // FIXED: Replaced rose with amber
+            return `
+                <header class="mb-8 text-center pt-8">
+                    <div id="video-header" 
+                            class="mb-6 w-full rounded-2xl raised-shadow video-container mx-auto max-w-xs petal-cascade-item" 
+                            style="--delay: 0ms;"
+                        >
+                            <video class="video-element rounded-xl"
+                                autoplay loop muted playsinline
+                                poster="http://condoxugc.x10.mx/wp/wp-content/uploads/2025/11/Gemini_Generated_Image_js9q1djs9q1djs9q.png"
+                                onerror="this.poster='https://placehold.co/800x450/fffbeb/f59e0b?text=Video+Loading+Error';">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+
+                    <div class="inline-flex items-center space-x-3 p-3 rounded-full border border-amber-300 bg-white shadow-xl soft-shadow cute-button-3d-hover petal-cascade-item" style="--delay: 150ms;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-amber-500 fill-amber-200/50">
+                            <path d="M17 19H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3Z"/>
+                            <path d="M9 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                            <path d="M15 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                        </svg>
+                        <h1 class="text-4xl font-serif italic font-bold text-slate-800" style="font-family: 'Playfair Display', serif;">
+                            UGC <span class="text-amber-500">Games</span>
+                        </h1>
+                    </div>
+                    <p class="text-lg text-slate-600 font-light mt-2 petal-cascade-item" style="--delay: 250ms;">
+                        The Sweetest Games Hub ☁️
+                    </p>
+                </header>
+
+                <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 p-6 lg:p-12 rounded-3xl backdrop-blur-md bg-white/70 border border-amber-200 shadow-2xl concave-inset-shadow">
+                    
+                    <nav class="w-full lg:w-1/3 space-y-4">
+                        <h2 class="text-2xl font-semibold mb-4 flex items-center text-slate-700">
+                            ${getCloudSvg('text-amber-500')}
+                            Select a Cloud:
+                        </h2>
+                        <div id="navigation-tiles-ugc" class="space-y-4">
+                            ${UGC_GAME_DATA.map(renderGameSelectorTile).join('')}
+                        </div>
+                    </nav>
+
+                    <div class="w-full lg:w-2/3">
+                        ${renderGameDetailPanel(activeGame)}
+                    </div>
+                </div>
+            `;
+        };
+        
+        // --- CORE APPLICATION LOGIC ---
+
+        const renderApp = () => {
+            // 1. Determine which content to render
+            let content = '';
+            let isHome = false;
+            let isUGC = false;
+
+            if (currentPage === 'ugc') {
+                content = renderUGCPageContent();
+                isUGC = true;
+            } else { // default to home (or if an invalid page was set)
+                currentPage = 'home';
+                content = renderHomePageContent();
+                isHome = true;
+            }
+
+            // 2. Insert the HTML content
+            appContent.innerHTML = content;
+            
+            // 3. Update the navigation bar active state
+            // FIXED: Replaced rose with amber
+            document.querySelectorAll('.nav-tab').forEach(link => {
+                const page = link.getAttribute('data-page');
+                link.classList.remove('bg-amber-200/50', 'text-amber-700', 'border', 'border-amber-300');
+                link.classList.add('text-slate-700', 'hover:bg-amber-100');
+                
+                if (page === currentPage) {
+                    link.classList.add('bg-amber-200/50', 'text-amber-700', 'border', 'border-amber-300');
+                    link.classList.remove('text-slate-700', 'hover:bg-amber-100');
+                }
+            });
+            
+            // 4. Re-apply event listeners for game selector clicks
+            setupEventListeners(isHome, isUGC);
+            
+            // 5. Re-run the cascade animation
+            animatePetalCascade();
+        };
+
+        // --- ANIMATIONS AND INTERACTIVITY ---
+        
+        const animatePetalCascade = () => {
+            const elements = document.querySelectorAll('.petal-cascade-item');
+            
+            // Clear existing animation class
+            elements.forEach(el => el.classList.remove('petal-cascade-active'));
+            
+            // Force reflow/repaint to reset the animation state
+            void appContent.offsetWidth; 
+            
+            // Re-add class to trigger CSS animation after a short delay
+            setTimeout(() => {
+                elements.forEach((el) => {
+                    el.classList.add('petal-cascade-active');
+                });
+            }, 50); 
+        };
+
+        const createFloatingPetals = () => {
+            const container = document.getElementById('petal-container');
+            const numPetals = 20; 
+            // FIXED: Updated colors to match the amber/yellow theme from :root
+            const colors = [
+                'rgba(255, 255, 255, 0.6)', // White
+                'rgba(253, 230, 138, 0.5)', // Amber-200 (soft-yellow) at 0.5 opacity
+                'rgba(255, 253, 240, 0.7)'  // Amber-50 (light-bg) at 0.7 opacity
+            ]; 
+            
+            for (let i = 0; i < numPetals; i++) {
+                const size = `${Math.floor(Math.random() * 15) + 8}px`; 
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const duration = `${Math.random() * 20 + 15}s`; 
+                const delay = `${Math.random() * -20}s`; 
+                const left = `${Math.random() * 100}vw`;
+                const xDist = `${Math.random() * 200 - 100}px`; 
+                const yDist = `${Math.random() * 200 - 100}px`; 
+                const xDistEnd = `${Math.random() * 200 - 100}px`; 
+                const rAngle = `${Math.random() * 360}deg`;
+
+                const petal = document.createElement('div');
+                petal.className = 'floating-petal';
+                petal.style.cssText = `
+                    --size: ${size};
+                    --color: ${color};
+                    --duration: ${duration};
+                    --delay: ${delay};
+                    left: ${left};
+                    --x-dist: ${xDist};
+                    --y-dist: ${yDist};
+                    --x-dist-end: ${xDistEnd};
+                    --r-angle: ${rAngle};
+                `;
+                container.appendChild(petal);
+            }
+        };
+
+        // --- Event Handling ---
+        const handleNavigationClick = (e) => {
+            e.preventDefault();
+            const target = e.target.closest('[data-page]');
+            if (!target) return;
+            
+            const newPage = target.dataset.page;
+            if (newPage !== currentPage) {
+                currentPage = newPage;
+                renderApp();
+            }
+        };
+
+        const handleGameTileClick = (e, isUGC) => {
+            let target = e.target.closest(isUGC ? '[data-ugc-game-id]' : '[data-game-id]');
+            if (!target) return;
+            
+            const newActiveId = parseInt(target.dataset.gameId || target.dataset.ugcGameId, 10);
+            
+            let currentActiveId = isUGC ? activeUGCGameId : activeGameId;
+
+            if (newActiveId !== currentActiveId) {
+                if (isUGC) {
+                    activeUGCGameId = newActiveId;
+                } else {
+                    activeGameId = newActiveId;
+                }
+                renderApp(); // Re-render the app to update selection and re-animate
+            } 
+        };
+        
+        // Named wrapper functions for event listeners to allow correct removal/re-attachment
+        const handleHomeTileClick = (e) => handleGameTileClick(e, false);
+        const handleUGCTileClick = (e) => handleGameTileClick(e, true);
+        
+        const handleTileMouseDown = (e) => e.currentTarget.classList.add('cute-button-3d-active');
+        const removePressEffect = (e) => e.currentTarget.classList.remove('cute-button-3d-active');
+
+
+        const setupEventListeners = (isHome, isUGC) => {
+            // Navigation links (always attach/detach using named function)
+            document.querySelectorAll('.nav-tab, #logo-link').forEach(link => {
+                link.removeEventListener('click', handleNavigationClick); 
+                link.addEventListener('click', handleNavigationClick);
+            });
+            
+            // Game selector tiles (for home or ugc pages)
+            if (isHome) {
+                document.querySelectorAll('#navigation-tiles-home [data-game-id]').forEach(tile => {
+                    // Remove all previous handlers
+                    tile.removeEventListener('click', handleHomeTileClick); 
+                    tile.removeEventListener('mousedown', handleTileMouseDown);
+                    tile.removeEventListener('mouseup', removePressEffect);
+                    tile.removeEventListener('mouseleave', removePressEffect);
+
+                    // Re-add handlers
+                    tile.addEventListener('click', handleHomeTileClick);
+                    tile.addEventListener('mousedown', handleTileMouseDown);
+                    tile.addEventListener('mouseup', removePressEffect);
+                    tile.addEventListener('mouseleave', removePressEffect);
+                });
+                
+                // Ensure UGC listeners are cleaned up if switching from UGC to Home
+                document.querySelectorAll('#navigation-tiles-ugc [data-ugc-game-id]').forEach(tile => {
+                    tile.removeEventListener('click', handleUGCTileClick);
+                    tile.removeEventListener('mousedown', handleTileMouseDown);
+                    tile.removeEventListener('mouseup', removePressEffect);
+                    tile.removeEventListener('mouseleave', removePressEffect);
+                });
+
+            } else if (isUGC) {
+                document.querySelectorAll('#navigation-tiles-ugc [data-ugc-game-id]').forEach(tile => {
+                    // Remove all previous handlers
+                    tile.removeEventListener('click', handleUGCTileClick);
+                    tile.removeEventListener('mousedown', handleTileMouseDown);
+                    tile.removeEventListener('mouseup', removePressEffect);
+                    tile.removeEventListener('mouseleave', removePressEffect);
+
+                    // Re-add handlers
+                    tile.addEventListener('click', handleUGCTileClick);
+                    tile.addEventListener('mousedown', handleTileMouseDown);
+                    tile.addEventListener('mouseup', removePressEffect);
+                    // This is the line from your comment - it's correct!
+                    tile.addEventListener('mouseleave', removePressEffect);
+                });
+                
+                // Ensure Home listeners are cleaned up if switching from Home to UGC
+                document.querySelectorAll('#navigation-tiles-home [data-game-id]').forEach(tile => {
+                    tile.removeEventListener('click', handleHomeTileClick); 
+                    tile.removeEventListener('mousedown', handleTileMouseDown);
+                    tile.removeEventListener('mouseup', removePressEffect);
+                    tile.removeEventListener('mouseleave', removePressEffect);
+                });
+            }
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingPetals(); // Start background animation
+            renderApp(); // Initial render of the application
+        });
+        
+    </script>
+</body>
+</html>
